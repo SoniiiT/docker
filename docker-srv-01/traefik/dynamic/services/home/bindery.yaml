@@ -1,17 +1,17 @@
 http:
   routers:
-    chaptarr:
-      rule: Host(`chaptarr.home.soniiit.net`)
+    bindery:
+      rule: Host(`bindery.home.soniiit.net`)
       entryPoints: [websecure]
       tls:
         certResolver: leprod
-      service: chaptarr-svc
+      service: bindery-svc
       middlewares:
         - secureHeaders@file
 
   services:
-    chaptarr-svc:
+    bindery-svc:
       loadBalancer:
         servers:
-          - url: http://192.168.178.98:8789
+          - url: http://192.168.178.98:8787
         passHostHeader: true

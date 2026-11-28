@@ -1,0 +1,17 @@
+http:
+  routers:
+    spokarr:
+      rule: Host(`spokarr.home.soniiit.net`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: spokarr-svc
+      middlewares:
+        - secureHeaders@file
+
+  services:
+    spokarr-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.98:5057
+        passHostHeader: true

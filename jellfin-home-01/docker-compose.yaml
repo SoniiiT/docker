@@ -105,24 +105,6 @@ services:
       - 8060:8080
     restart: unless-stopped
 
-  qbittorrent:
-    image: linuxserver/qbittorrent:latest
-    container_name: qbittorrent
-    environment:
-      - PUID=0
-      - PGID=0
-      - TZ=Europe/Berlin
-      - WEBUI_PORT=8070
-      - TORRENTING_PORT=6881
-    volumes:
-      - /mnt/jellyfin/qbittorrent/config:/config
-      - /mnt/jellyfin/media/downloads:/downloads
-    ports:
-      - 8070:8070
-      - 6881:6881
-      - 6881:6881/udp
-    restart: unless-stopped
-
   kapowarr:
     image: mrcas/kapowarr:latest
     container_name: kapowarr
@@ -191,22 +173,6 @@ services:
       - /mnt/jellyfin/books:/books
     ports:
       - 8083:8083
-    restart: unless-stopped
-
-  chaptarr:
-    image: chaptarr/chaptarr:latest
-    container_name: chaptarr
-    environment:
-      - PUID=0
-      - PGID=0
-      - TZ=Europe/Berlin
-    volumes:
-      - /mnt/jellyfin/chaptarr/config:/config
-      - /mnt/jellyfin/books:/books
-      - /mnt/jellyfin/audiobookshelf/audiobooks:/audiobooks
-      - /mnt/jellyfin/media/downloads:/downloads
-    ports:
-      - 8789:8789
     restart: unless-stopped
 
   kavita:
@@ -290,6 +256,37 @@ services:
       - /mnt/jellyfin/media/downloads:/downloads
     ports:
       - 6767:6767
+    restart: unless-stopped
+
+  spokarr:
+    image: ghcr.io/blugdeg/spokarr:latest
+    container_name: spokarr
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Europe/Berlin
+      - LIBRARY_DIR=/audiobooks
+    volumes:
+      - /mnt/jellyfin/spokarr/config:/data
+      - /mnt/jellyfin/audiobookshelf/audiobooks:/audiobooks
+      - /mnt/jellyfin/media/downloads:/downloads
+    ports:
+      - 5057:5057
+    restart: unless-stopped
+
+  bindery:
+    image: ghcr.io/vavallee/bindery:latest
+    container_name: bindery
+    user: "0:0"
+    environment:
+      - BINDERY_LOG_LEVEL=info
+      - BINDERY_CONTACT=sophia@soniiit.net
+    volumes:
+      - /mnt/jellyfin/bindery/config:/config
+      - /mnt/jellyfin/books:/books
+      - /mnt/jellyfin/media/downloads:/downloads
+    ports:
+      - 8787:8787
     restart: unless-stopped
 
 volumes:

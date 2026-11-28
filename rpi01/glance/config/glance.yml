@@ -767,9 +767,12 @@ pages:
                       - title: Calibre-Web
                         url: https://calibre-web.home.soniiit.net/
                         icon: si:calibre
-                      - title: Chaptarr
-                        url: https://chaptarr.home.soniiit.net/
+                      - title: Bindery
+                        url: https://bindery.home.soniiit.net/
                         icon: si:bookstack
+                      - title: Spokarr
+                        url: https://spokarr.home.soniiit.net/
+                        icon: si:headphones
                       - title: Kavita
                         url: https://kavita.home.soniiit.net/
                         icon: si:bookstack
@@ -890,9 +893,12 @@ pages:
                       - title: Calibre Web
                         url: http://192.168.178.98:8083
                         icon: si:calibre
-                      - title: Chaptarr
-                        url: http://192.168.178.98:8789
+                      - title: Bindery
+                        url: http://192.168.178.98:8787
                         icon: si:bookstack
+                      - title: Spokarr
+                        url: http://192.168.178.98:5057
+                        icon: si:headphones
                       - title: Kavita
                         url: http://192.168.178.98:5010
                         icon: si:bookstack
@@ -908,9 +914,6 @@ pages:
                       - title: SABnzbd
                         url: http://192.168.178.98:8060/
                         icon: si:sabnzbd
-                      - title: qBittorrent
-                        url: http://192.168.178.98:8070/
-                        icon: si:qbittorrent
 
                   - title: Infrastructure
                     links:
@@ -1036,9 +1039,12 @@ pages:
                       - title: Calibre Web
                         url: https://calibre-web.teleport.soniiit.net/
                         icon: si:calibre
-                      - title: Chaptarr
-                        url: https://chaptarr.teleport.soniiit.net/
+                      - title: Bindery
+                        url: https://bindery.teleport.soniiit.net/
                         icon: si:bookstack
+                      - title: Spokarr
+                        url: https://spokarr.teleport.soniiit.net/
+                        icon: si:headphones
                       - title: Kavita
                         url: https://kavita.teleport.soniiit.net/
                         icon: si:bookstack
@@ -1054,9 +1060,6 @@ pages:
                       - title: SABnzbd
                         url: https://sabnzbd.teleport.soniiit.net/
                         icon: si:sabnzbd
-                      - title: qBittorrent
-                        url: https://qBittorrent.teleport.soniiit.net/
-                        icon: si:qbittorrent
 
                   - title: Infrastructure
                     links:
