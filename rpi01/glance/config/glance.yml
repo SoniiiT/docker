@@ -1394,9 +1394,9 @@ pages:
 
               - title: Auth & Management
                 links:
-                  - title: Authentik
-                    url: https://sso.soniiit.net/
-                    icon: si:authentik
+                  - title: PocketID
+                    url: https://id.soniiit.net/
+                    icon: si:pocketid
                   - title: Home Assistant
                     url: https://homeassistant.soniiit.net/
                     icon: si:homeassistant
