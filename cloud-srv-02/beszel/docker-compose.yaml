@@ -1,0 +1,25 @@
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    restart: unless-stopped
+    env_file: .env
+    # Ports commented out as we use Traefik
+    # ports:
+    # - "${COMPOSE_PORT:-8090}:8090"
+    volumes:
+      - ./beszel_data:/beszel_data
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_proxy"
+      - "traefik.http.routers.beszel.rule=Host(`beszel.soniiit.net`)"
+      - "traefik.http.routers.beszel.entrypoints=websecure"
+      - "traefik.http.routers.beszel.tls.certresolver=leprod"
+      - "traefik.http.services.beszel.loadbalancer.server.port=8090"
+
+networks:
+  proxy:
+    external: true
+    name: traefik_proxy
