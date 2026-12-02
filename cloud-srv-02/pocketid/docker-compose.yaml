@@ -20,7 +20,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik_proxy"
-      - "traefik.http.routers.pocketid.rule=Host(`pocketid.soniiit.net`)"
+      - "traefik.http.routers.pocketid.rule=Host(`id.soniiit.net`)"
       - "traefik.http.routers.pocketid.entrypoints=websecure"
       - "traefik.http.routers.pocketid.tls.certresolver=leprod"
       - "traefik.http.services.pocketid.loadbalancer.server.port=1411"
