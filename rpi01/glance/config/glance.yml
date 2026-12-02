@@ -1396,7 +1396,7 @@ pages:
                 links:
                   - title: PocketID
                     url: https://id.soniiit.net/
-                    icon: si:pocketid
+                    icon: si:keybase
                   - title: Home Assistant
                     url: https://homeassistant.soniiit.net/
                     icon: si:homeassistant
