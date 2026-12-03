@@ -9,6 +9,19 @@ services:
       - "8282:80"
     environment:
       - TZ=Europe/Berlin
+      # --- OIDC (PocketID). Env überschreibt DB-Werte bei jedem Start. ---
+      - OIDC_ENABLED=true
+      - OIDC_PROVIDER_NAME=PocketID
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-EINTRAGEN}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-EINTRAGEN}
+      - OIDC_ISSUER=https://id.soniiit.net
+      - OIDC_REDIRECT_URL=https://wallos.teleport.soniiit.net/index.php
+      - OIDC_USER_IDENTIFIER=sub
+      - OIDC_SCOPES=openid email profile
+      - OIDC_AUTO_CREATE_USER=true
+      - OIDC_DISABLE_PASSWORD_LOGIN=false
+      # id.soniiit.net ist public -> SSRF-Allowlist braucht ihn nicht, aber zur Sicherheit:
+      - SSRF_ALLOWLIST=id.soniiit.net
     volumes:
       - /mnt/docker/wallos/db:/var/www/html/db
       - /mnt/docker/wallos/logos:/var/www/html/images/uploads/logos
