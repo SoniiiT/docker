@@ -15,7 +15,7 @@ services:
       - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-EINTRAGEN}
       - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-EINTRAGEN}
       - OIDC_ISSUER=https://id.soniiit.net
-      - OIDC_REDIRECT_URL=https://wallos.teleport.soniiit.net/index.php
+      - OIDC_REDIRECT_URL=https://wallos.pangolin.soniiit.net/index.php
       - OIDC_USER_IDENTIFIER=sub
       - OIDC_SCOPES=openid email profile
       - OIDC_AUTO_CREATE_USER=true
