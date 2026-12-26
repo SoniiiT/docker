@@ -1,0 +1,17 @@
+http:
+  routers:
+    docmost:
+      rule: Host(`docmost.home.soniiit.net`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: docmost-svc
+      middlewares:
+        - secureHeaders@file
+
+  services:
+    docmost-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.31:3000
+        passHostHeader: true
