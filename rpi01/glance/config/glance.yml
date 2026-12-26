@@ -857,6 +857,12 @@ pages:
                       - title: Wallos
                         url: https://wallos.home.soniiit.net/
                         icon: si:wallos
+                      - title: AFFiNE
+                        url: https://affine.home.soniiit.net/
+                        icon: si:affine
+                      - title: Docmost
+                        url: https://docmost.home.soniiit.net/
+                        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docmost.svg
                       - title: Speedtest
                         url: https://speedtest.home.soniiit.net/
                         icon: si:speedtest
@@ -989,6 +995,12 @@ pages:
                       - title: Wallos
                         url: http://192.168.178.31:8282/
                         icon: si:wallos
+                      - title: AFFiNE
+                        url: http://192.168.178.31:3010/
+                        icon: si:affine
+                      - title: Docmost
+                        url: http://192.168.178.31:3000/
+                        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docmost.svg
                       - title: Speedtest
                         url: http://192.168.178.30:8765/
                         icon: si:speedtest
