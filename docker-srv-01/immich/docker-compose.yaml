@@ -1,0 +1,84 @@
+# Immich v4.0.1 - Self-hosted photo/video backup (ohne ML)
+# Quelle: SoniiiT/docker Repo, docker-srv-01
+# Daten: /srv/immich (128GB-Platte vdb)
+# Version gepinnt, nicht latest. DB = offizielles immich postgres:19-vectorchord
+name: immich
+
+services:
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:v4.0.1
+    container_name: immich-server
+    restart: unless-stopped
+    volumes:
+      - /srv/immich/library:/data
+      - /opt/docker-stack/docker-srv-01/immich/cache:/cache
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      TZ: Europe/Berlin
+      DB_HOSTNAME: immich-postgres
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE_NAME: ${DB_DATABASE_NAME}
+      REDIS_HOSTNAME: immich-redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      IMMICH_MACHINE_LEARNING_ENABLED: "false"
+      # v4 lauscht standardmaessig nur auf IPv6-Loopback (::1) - ohne das
+      # kann Traefik den Server nicht erreichen (504). 0.0.0.0 = alle Interfaces.
+      IMMICH_HOST: 0.0.0.0
+    ports:
+      - "2283:2283"
+    depends_on:
+      immich-postgres:
+        condition: service_healthy
+      immich-redis:
+        condition: service_healthy
+    networks:
+      - immich_net
+      - traefik_proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.immich.rule=Host(`immich.home.soniiit.net`)
+      - traefik.http.routers.immich.entrypoints=websecure
+      - traefik.http.routers.immich.tls.certresolver=leprod
+      - traefik.http.services.immich.loadbalancer.server.port=2283
+      - traefik.http.routers.immich.middlewares=secureHeaders@file
+
+  immich-postgres:
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    container_name: immich-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_DB: ${DB_DATABASE_NAME}
+      POSTGRES_INITDB_ARGS: --data-checksums
+      # DB_STORAGE_TYPE: HDD   # uncomment wenn die Platte kein SSD ist
+    volumes:
+      - /srv/immich/postgres:/var/lib/postgresql/data
+    shm_size: 128mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d ${DB_DATABASE_NAME} -U ${DB_USERNAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - immich_net
+
+  immich-redis:
+    image: docker.io/valkey/valkey:9
+    container_name: immich-redis
+    restart: unless-stopped
+    command: ["valkey-server", "--requirepass", "${REDIS_PASSWORD}"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - immich_net
+
+networks:
+  immich_net:
+    driver: bridge
+  traefik_proxy:
+    external: true
