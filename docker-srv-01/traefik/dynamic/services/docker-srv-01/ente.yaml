@@ -1,0 +1,50 @@
+http:
+  routers:
+    ente:
+      rule: Host(`ente.home.soniiit.net`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: ente-svc
+      middlewares:
+        - secureHeaders@file
+    ente-api:
+      rule: Host(`ente.home.soniiit.net`) && PathPrefix(`/api/`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: ente-api-svc
+      middlewares:
+        - ente-strip-api
+        - secureHeaders@file
+    ente-s3:
+      rule: Host(`ente.home.soniiit.net`) && (PathPrefix(`/b2-eu-cen/`) || PathPrefix(`/wasabi-eu-central-2-v3/`) || PathPrefix(`/scw-eu-fr-v3/`))
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: ente-s3-svc
+      middlewares:
+        - secureHeaders@file
+
+  middlewares:
+    ente-strip-api:
+      stripPrefix:
+        prefixes:
+          - /api
+
+  services:
+    ente-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.30:3000
+        passHostHeader: true
+    ente-api-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.30:8080
+        passHostHeader: true
+    ente-s3-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.30:3200
+        passHostHeader: true

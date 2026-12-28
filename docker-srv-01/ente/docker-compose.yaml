@@ -1,0 +1,111 @@
+# Ente Photos (self-hosted) - https://ente.home.soniiit.net
+# Secrets: nur in ./.env auf dem Host (0600), siehe .env.example.
+# Die Daten liegen in den externen Volumes my-ente_* (NICHT loeschen).
+name: ente
+
+services:
+  museum:
+    image: ghcr.io/ente/server:latest@sha256:a6017ea58c2499bc0c5818d368093e1e8e68fcc8c261c6c49cdcc981a03996e4
+    restart: unless-stopped
+    ports:
+      - "8080:8080" # API
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # S3-Presigned-URLs laufen ueber Traefik; unabhaengig vom DNS aufloesen.
+    extra_hosts:
+      - "ente.home.soniiit.net:192.168.178.30"
+    environment:
+      ENTE_DB_PASSWORD: ${POSTGRES_PASSWORD:?}
+      ENTE_KEY_ENCRYPTION: ${ENTE_KEY_ENCRYPTION:?}
+      ENTE_KEY_HASH: ${ENTE_KEY_HASH:?}
+      ENTE_JWT_SECRET: ${ENTE_JWT_SECRET:?}
+      ENTE_S3_B2_EU_CEN_KEY: ${MINIO_ROOT_USER:?}
+      ENTE_S3_B2_EU_CEN_SECRET: ${MINIO_ROOT_PASSWORD:?}
+      ENTE_S3_WASABI_EU_CENTRAL_2_V3_KEY: ${MINIO_ROOT_USER:?}
+      ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET: ${MINIO_ROOT_PASSWORD:?}
+      ENTE_S3_SCW_EU_FR_V3_KEY: ${MINIO_ROOT_USER:?}
+      ENTE_S3_SCW_EU_FR_V3_SECRET: ${MINIO_ROOT_PASSWORD:?}
+    volumes:
+      - ./museum.yaml:/museum.yaml:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/ping"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+
+  socat:
+    image: alpine/socat:latest@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6
+    restart: unless-stopped
+    network_mode: service:museum
+    depends_on: [museum]
+    command: "TCP-LISTEN:3200,fork,reuseaddr TCP:minio:3200"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "3200"]
+      interval: 60s
+      start_period: 10s
+      start_interval: 2s
+
+  web:
+    image: ghcr.io/ente/web:latest@sha256:9e3daeb32c14115d428d8cddb927250a24c438dd40ec0cdd5ee25d5374e136af
+    restart: unless-stopped
+    ports:
+      - "3000:3000" # Photos
+      - "3002:3002" # Public albums
+    environment:
+      # HTTPS noetig: die Seite kommt ueber Traefik (sonst Mixed Content).
+      ENTE_API_ORIGIN: https://ente.home.soniiit.net/api
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:3000/"]
+      interval: 60s
+      start_period: 30s
+      start_interval: 2s
+
+  postgres:
+    image: postgres:15@sha256:5d4ebd8c2a83b1322d09de54bbc5cf9aa452dad0437209204f6410603599b538
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ente_db
+    healthcheck:
+      test: pg_isready -q -d ente_db -U pguser
+      interval: 30s
+      start_period: 40s
+      start_interval: 1s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  minio:
+    image: pgsty/silo:latest@sha256:4689ceceda2aa0fd266c3c25036442a5c3af47abff78598a29c6df567c0942b8
+    restart: unless-stopped
+    ports:
+      - "3200:3200" # S3 API
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?}
+    command: server /data --address ":3200" --console-address ":3201"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:3200/minio/health/live"]
+      interval: 30s
+      start_period: 20s
+      start_interval: 2s
+    volumes:
+      - minio-data:/data
+    post_start:
+      - command: |
+          sh -c '
+          while ! mc alias set h0 http://minio:3200 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" >/dev/null 2>&1
+          do sleep 0.5; done
+          mc mb -p h0/b2-eu-cen h0/wasabi-eu-central-2-v3 h0/scw-eu-fr-v3
+          '
+
+volumes:
+  postgres-data:
+    external: true
+    name: my-ente_postgres-data
+  minio-data:
+    external: true
+    name: my-ente_minio-data

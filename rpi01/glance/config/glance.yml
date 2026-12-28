@@ -860,6 +860,9 @@ pages:
                       - title: Speedtest
                         url: https://speedtest.home.soniiit.net/
                         icon: si:speedtest
+                      - title: Ente Photos
+                        url: https://ente.home.soniiit.net/
+                        icon: si:ente
 
               - type: bookmarks
                 title: IP
@@ -992,6 +995,9 @@ pages:
                       - title: Speedtest
                         url: http://192.168.178.30:8765/
                         icon: si:speedtest
+                      - title: Ente Photos
+                        url: http://192.168.178.30:3000/
+                        icon: si:ente
                       - title: N8N
                         url: http://192.168.178.31:5678/
                         icon: si:n8n
