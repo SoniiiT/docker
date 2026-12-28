@@ -1,0 +1,17 @@
+http:
+  routers:
+    affine:
+      rule: Host(`affine.home.soniiit.net`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: affine-svc
+      middlewares:
+        - secureHeaders@file
+
+  services:
+    affine-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.31:3010
+        passHostHeader: true
