@@ -1,0 +1,17 @@
+http:
+  routers:
+    openconcho:
+      rule: Host(`openconcho.home.soniiit.net`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: openconcho-svc
+      middlewares:
+        - secureHeaders@file
+
+  services:
+    openconcho-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.9:8081
+        passHostHeader: true
