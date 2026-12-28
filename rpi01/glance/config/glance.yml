@@ -860,9 +860,6 @@ pages:
                       - title: AFFiNE
                         url: https://affine.home.soniiit.net/
                         icon: si:affine
-                      - title: Docmost
-                        url: https://docmost.home.soniiit.net/
-                        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docmost.svg
                       - title: Outline
                         url: https://outline.home.soniiit.net/
                         icon: si:outline
@@ -1004,9 +1001,6 @@ pages:
                       - title: AFFiNE
                         url: http://192.168.178.31:3010/
                         icon: si:affine
-                      - title: Docmost
-                        url: http://192.168.178.31:3000/
-                        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docmost.svg
                       - title: Outline
                         url: http://192.168.178.31:3020/
                         icon: si:outline
