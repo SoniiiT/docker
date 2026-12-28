@@ -12,6 +12,8 @@ services:
       - /mnt/jellyfin/jellyfin/movies:/data/Movies
       - /mnt/jellyfin/jellyfin/music:/data/Music
       - /mnt/jellyfin/jellyfin/plugins:/plugins
+    tmpfs:
+      - /cache/transcodes:size=6g,uid=0,gid=0
     ports:
       - 8096:8096
       - 8920:8920
