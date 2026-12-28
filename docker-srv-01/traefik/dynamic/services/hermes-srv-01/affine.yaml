@@ -1,17 +1,17 @@
 http:
   routers:
-    outline:
-      rule: Host(`outline.home.soniiit.net`)
+    affine:
+      rule: Host(`affine.home.soniiit.net`)
       entryPoints: [websecure]
       tls:
         certResolver: leprod
-      service: outline-svc
+      service: affine-svc
       middlewares:
         - secureHeaders@file
 
   services:
-    outline-svc:
+    affine-svc:
       loadBalancer:
         servers:
-          - url: http://192.168.178.31:3020
+          - url: http://192.168.178.9:3011
         passHostHeader: true
