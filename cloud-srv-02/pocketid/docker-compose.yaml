@@ -1,14 +1,16 @@
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2
+    image: ghcr.io/pocket-id/pocket-id:v3
     container_name: pocket-id
     restart: unless-stopped
+    user: "1000:1000"
     env_file: .env
     # Ports commented out as we use Traefik
     # ports:
     # - "${COMPOSE_PORT:-1411}:1411"
     volumes:
       - ./data:/app/data
+      - ./cache:/app/cache
     healthcheck:
       test: ["CMD", "/app/pocket-id", "healthcheck"]
       interval: 1m30s
