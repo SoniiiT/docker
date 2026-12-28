@@ -43,7 +43,7 @@ services:
     depends_on: [museum]
     command: "TCP-LISTEN:3200,fork,reuseaddr TCP:minio:3200"
     healthcheck:
-      test: ["CMD", "nc", "-z", "localhost", "3200"]
+      test: ["CMD", "nc", "-z", "127.0.0.1", "3200"]
       interval: 60s
       start_period: 10s
       start_interval: 2s
