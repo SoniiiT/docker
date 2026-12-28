@@ -863,6 +863,9 @@ pages:
                       - title: Docmost
                         url: https://docmost.home.soniiit.net/
                         icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docmost.svg
+                      - title: Outline
+                        url: https://outline.home.soniiit.net/
+                        icon: si:outline
                       - title: Speedtest
                         url: https://speedtest.home.soniiit.net/
                         icon: si:speedtest
@@ -1004,6 +1007,9 @@ pages:
                       - title: Docmost
                         url: http://192.168.178.31:3000/
                         icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docmost.svg
+                      - title: Outline
+                        url: http://192.168.178.31:3020/
+                        icon: si:outline
                       - title: Speedtest
                         url: http://192.168.178.30:8765/
                         icon: si:speedtest
