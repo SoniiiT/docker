@@ -839,9 +839,9 @@ pages:
                       - title: Network Toolbox
                         url: https://dns.home.soniiit.net/
                         icon: si:bind9
-                      - title: Homelable
-                        url: https://homelable.home.soniiit.net/
-                        icon: si:cisco
+                      - title: Home Services
+                        url: https://home-services.home.soniiit.net/
+                        icon: si:proxmox
                       - title: Semaphore
                         url: https://semaphore.home.soniiit.net/
                         icon: si:ansible
@@ -1022,9 +1022,6 @@ pages:
                       - title: Home Assistant
                         url: http://192.168.178.8:8123
                         icon: si:homeassistant
-                      - title: Remotely
-                        url: http://192.168.178.46:5000
-                        icon: si:remotely
               - type: bookmarks
                 title: Teleport
                 groups:
@@ -1129,9 +1126,6 @@ pages:
                       - title: Cosmos
                         url: https://cosmos.teleport.soniiit.net/
                         icon: si:cosmos
-                      - title: Homelable
-                        url: https://homelable.teleport.soniiit.net/
-                        icon: si:cisco
                       - title: Semaphore
                         url: https://semaphore.teleport.soniiit.net/
                         icon: si:ansible
@@ -1430,9 +1424,6 @@ pages:
                   - title: Harbor
                     url: https://reg.soniiit.net/
                     icon: si:harbor
-                  - title: Remotely
-                    url: https://remote.soniiit.net/
-                    icon: si:remotely
                   - title: N8N
                     url: https://n8n.soniiit.net/
                     icon: si:n8n
