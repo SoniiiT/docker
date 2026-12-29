@@ -1,0 +1,17 @@
+http:
+  routers:
+    home-services:
+      rule: Host(`home-services.home.soniiit.net`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: leprod
+      service: home-services-svc
+      middlewares:
+        - secureHeaders@file
+
+  services:
+    home-services-svc:
+      loadBalancer:
+        servers:
+          - url: http://192.168.178.55:80
+        passHostHeader: true
